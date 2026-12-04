@@ -123,6 +123,13 @@ Run the tests with `python -m pytest -q`. They also run automatically on GitHub
 2. Change `PATH` and the identifier prefix `P` in its `page.py`.
 3. Add the module to `MODULES` in `educativo/modules/__init__.py`.
 
+## How this material was made
+
+The code, the notebook and the texts were developed with the help of an AI
+assistant (Claude, by Anthropic), under the direction of the author. The author
+chose the content and the physical models, and reviewed and is responsible for
+everything in this repository.
+
 ## Feedback
 
 Comments, corrections and suggestions are welcome. Please open an *issue* in
