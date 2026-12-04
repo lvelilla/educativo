@@ -27,6 +27,9 @@ RACC = "#d4b000"      # sphere where the acceleration ends
 # Channels with |v| below this value [km/s] are drawn as "systemic" (green).
 V_ZERO = 0.25
 
+# Initial point of view of the 3-D figure (an oblique perspective).
+DEFAULT_CAMERA = dict(eye=dict(x=1.6, y=1.2, z=0.7), up=dict(x=0, y=0, z=1))
+
 
 def channel_colour(v_sel):
     """Colour of a velocity channel: blue, red or green (systemic)."""
@@ -148,6 +151,19 @@ def make_3d_figure(model, v_sel, show_envelope=True, show_cylinders=False):
     # --- Axes, camera and legend ---
     lim = 1.55 * r_out
     axis = dict(range=[-lim, lim], showbackground=False, zeroline=False)
+
+    # Predefined points of view. "eye" is where the camera sits (in units of
+    # the plot box) and "up" is the direction shown as "up" on the screen.
+    views = [
+        (_t("view_observer"), dict(eye=dict(x=0, y=0, z=2.2), up=dict(x=0, y=1, z=0))),
+        (_t("view_side"), dict(eye=dict(x=2.2, y=0, z=0), up=dict(x=0, y=0, z=1))),
+        (_t("view_perspective"), DEFAULT_CAMERA),
+    ]
+    view_buttons = [
+        dict(label=label, method="relayout", args=[{"scene.camera": camera}])
+        for label, camera in views
+    ]
+
     fig.update_layout(
         title=dict(text=_t("fig3d_title", v=v_sel), x=0.5),
         scene=dict(
@@ -155,8 +171,15 @@ def make_3d_figure(model, v_sel, show_envelope=True, show_cylinders=False):
             yaxis=dict(axis, title=_t("axis_y")),
             zaxis=dict(axis, title=_t("axis_z")),
             aspectmode="cube",
-            camera=dict(eye=dict(x=1.6, y=1.2, z=0.7)),
+            camera=DEFAULT_CAMERA,
+            # "orbit": the mouse rotates freely around the three axes
+            # (the default "turntable" always keeps the z axis vertical).
+            dragmode="orbit",
         ),
+        # Buttons above the figure to jump to the predefined views.
+        updatemenus=[dict(type="buttons", direction="right", buttons=view_buttons,
+                          x=0.0, y=1.0, xanchor="left", yanchor="top",
+                          pad=dict(l=5, t=5), showactive=False)],
         # Keep the camera where the user left it when the figure is updated.
         uirevision="wind3d",
         margin=dict(l=0, r=0, t=40, b=0),

@@ -37,6 +37,24 @@ Simplifying assumptions (on purpose, for teaching):
   continuum-subtracted flux; in front of the star the flux is S − I*;
 * no thermal or turbulent broadening; lengths in stellar radii.
 
+## Notebooks
+
+### Molecular excitation and line emission (`notebooks/molecular_excitation.ipynb`)
+
+A step-by-step Jupyter notebook with a made-up linear molecule "XY":
+energy levels, Einstein coefficients, collisional rates and detailed balance,
+LTE and the partition function, the statistical equilibrium equations and their
+solution, an LTE emission model for the IRAM 30m (with optical depth effects and
+the rotational diagram), and a non-LTE model with the LVG (Sobolev) approximation
+for the circumstellar envelope of an AGB star, including ray tracing and the
+30m beam. Exercises at the end.
+
+Open it with:
+
+```bash
+jupyter lab notebooks/molecular_excitation.ipynb
+```
+
 ## Installation
 
 Python 3.10 or newer.
@@ -76,6 +94,7 @@ educativo/
             figures.py     Plotly figures
             page.py        page layout and callbacks
             texts.py       interface texts in Spanish and English
+notebooks/                 Jupyter notebooks
 tests/                     checks of the physics
 ```
 

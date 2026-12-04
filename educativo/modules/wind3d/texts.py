@@ -46,6 +46,9 @@ TEXTS = {
         "axis_y": "y [R*]",
         "axis_z": "z [R*] (línea de visión)",
         "observer": "Hacia el observador",
+        "view_observer": "Como el observador",
+        "view_side": "De lado",
+        "view_perspective": "Perspectiva",
         "leg_star": "Estrella",
         "leg_visible": "Gas del canal (visible)",
         "leg_hidden": "Gas del canal tapado por la estrella",
@@ -111,7 +114,9 @@ TEXTS = {
 radialmente. El observador está muy lejos, arriba (eje z). Un radiotelescopio
 mide solo la componente de la velocidad **a lo largo de la línea de visión**.
 Cada canal del espectro recoge el gas que tiene esa velocidad: en el espacio
-forma una superficie (la que se dibuja en color).
+forma una superficie (la que se dibuja en color). Arrastra con el ratón para
+girar la figura en cualquier dirección, usa la rueda para acercarte y los
+botones de arriba para ir a la vista del observador, de lado o en perspectiva.
 
 **Prueba esto:**
 1. Mueve el canal desde −v∞ hasta +v∞ y mira cómo el cono se abre y se cierra.
@@ -157,6 +162,9 @@ forma una superficie (la que se dibuja en color).
         "axis_y": "y [R*]",
         "axis_z": "z [R*] (line of sight)",
         "observer": "To the observer",
+        "view_observer": "As the observer",
+        "view_side": "Side view",
+        "view_perspective": "Perspective",
         "leg_star": "Star",
         "leg_visible": "Channel gas (visible)",
         "leg_hidden": "Channel gas hidden by the star",
@@ -217,6 +225,8 @@ forma una superficie (la que se dibuja en color).
 observer is far away, at the top (z axis). A radio telescope only measures the
 velocity component **along the line of sight**. Each channel of the spectrum
 collects the gas with that velocity: in space it forms a surface (drawn in colour).
+Drag with the mouse to rotate the figure in any direction, use the wheel to zoom
+and the buttons on top to jump to the observer's, side or perspective view.
 
 **Try this:**
 1. Move the channel from −v∞ to +v∞ and watch the cone open and close.
