@@ -1,0 +1,21 @@
+# Automatic checks run by GitHub on every push and pull request:
+#   1. the physics tests of the interactive app;
+#   2. the notebook is executed from start to end (it must run without errors).
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install -r requirements.txt nbconvert ipykernel
+      - name: Physics tests
+        run: python -m pytest -q
+      - name: Execute the notebook
+        run: jupyter nbconvert --to notebook --execute notebooks/molecular_excitation.ipynb --output-dir /tmp

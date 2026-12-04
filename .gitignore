@@ -1,36 +1,27 @@
-# Data and CASA products (they live in ~/data)
+# Python byte-code and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors and system files
+*.swp
+*~
+.DS_Store
+
+# Data and CASA products never belong in this repository
+*.fits
 *.ms/
-*.ms.split*/
-*.flagversions/
 *.image/
-*.image.pbcor/
 *.residual/
 *.model/
 *.psf/
 *.pb/
-*.sumwt/
-*.weight/
-*.mask/
-IMAGING_WEIGHT_*/
-TempLattice*/
-*.fits
-*.fits.gz
-*.asdm.sdm
-# Logs, caches and environments
 *.log
-*.last
-__pycache__/
-*.pyc
-.pytest_cache/
-*.egg-info/
-.venv/
-venv/
-myenv/
-# LaTeX build files
-*.aux
-*.out
-*.synctex.gz
-*.fdb_latexmk
-*.fls
-*.bbl
-*.blg
